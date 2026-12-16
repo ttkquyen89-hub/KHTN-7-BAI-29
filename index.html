@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Học Tập – Bài 30: Trao Đổi Nước Và Chất Dinh Dưỡng Ở Thực Vật</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Font Be Vietnam Pro hỗ trợ tiếng Việt sắc nét, dễ đọc trên máy chiếu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        /* Thiết lập font chữ chính và biến điều chỉnh cỡ chữ */
+        :root {
+            --content-scale: 1;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            /* Nền pastel nhẹ nhàng, dịu mắt cho trình chiếu toàn màn hình */
+            background: linear-gradient(135deg, #e8f5f9 0%, #f1f8ef 45%, #fef6ec 100%);
+            background-attachment: fixed;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* Hiệu ứng chữ 3D màu xanh đậm nổi bật cho tựa bài */
+        .title-3d-main {
+            color: #0b3b8c;
+            letter-spacing: 0.02em;
+            text-shadow:
+                0 1px 0 #164ea6,
+                0 2px 0 #123f8a,
+                0 3px 0 #0e3270,
+                0 4px 0 #0a2657,
+                0 5px 0 #071c42,
+                0 8px 14px rgba(10, 38, 87, 0.28);
+        }
+
+        .title-3d-sub {
+            color: #0f4c81;
+            text-shadow:
+                0 1px 0 #1c65a6,
+                0 2px 0 #144d80,
+                0 3px 0 #0d365c,
+                0 6px 10px rgba(13, 54, 92, 0.22);
+        }
+
+        /* Khung nội dung co giãn theo mức phóng to/thu nhỏ cỡ chữ */
+        .scalable-content {
+            font-size: calc(1.25rem * var(--content-scale));
+            line-height: 1.75;
+        }
+
+        @media (max-width: 640px) {
+            .scalable-content {
+                font-size: calc(1.05rem * var(--content-scale));
+                line-height: 1.65;
+            }
+        }
+
+        /* Kiểu dáng cho chỗ trống tương tác dạng nội tuyến (inline) */
+        .blank-inline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 11.5rem;
+            padding: 0.2rem 0.9rem;
+            margin: 0.15rem 0.25rem;
+            border-radius: 0.75rem;
+            border: 2.5px dashed #3b82f6;
+            background: rgba(239, 246, 255, 0.9);
+            color: #2563eb;
+            font-weight: 700;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            vertical-align: baseline;
+            text-align: center;
+        }
+
+        .blank-inline:hover {
+            background: #dbeafe;
+            border-color: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+        }
+
+        .blank-inline.revealed {
+            border: 2.5px solid #059669;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            color: #065f46;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.16);
+            animation: popReveal 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Kiểu dáng cho chỗ trống tương tác dạng khối (block - câu hỏi tự luận / bảng) */
+        .blank-block {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            min-height: 3.5rem;
+            padding: 0.75rem 1.15rem;
+            border-radius: 0.9rem;
+            border: 2.5px dashed #60a5fa;
+            background: rgba(239, 246, 255, 0.75);
+            color: #2563eb;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-align: left;
+        }
+
+        .blank-block:hover {
+            background: #dbeafe;
+            border-color: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.15);
+        }
+
+        .blank-block.revealed {
+            border: 2.5px solid #059669;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            color: #064e3b;
+            font-weight: 700;
+            box-shadow: 0 5px 14px rgba(5, 150, 105, 0.15);
+            animation: popReveal 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Hiệu ứng nảy nhẹ khi hiện đáp án */
+        @keyframes popReveal {
+            0% {
+                opacity: 0.4;
+                transform: scale(0.96);
+            }
+            60% {
+                transform: scale(1.02);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Thanh cuộn tinh tế */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eef6f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #93c5fd;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+
+        /* Tối ưu khi in phiếu */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+            }
+            .section-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen w-full antialiased selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- Thanh công cụ điều khiển nổi ở trên cùng (hỗ trợ giáo viên trình chiếu) -->
+    <header class="no-print sticky top-0 z-40 w-full bg-white/80 backdrop-blur-md border-b border-sky-200/80 shadow-sm">
+        <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Thanh tiến độ mở đáp án -->
+            <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-100 text-sky-800 font-extrabold shadow-inner">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </span>
+                <div>
+                    <div class="text-sm sm:text-base font-bold text-slate-700">
+                        Đã mở: <span id="revealedCount" class="text-emerald-700 font-extrabold">0</span> / <span id="totalCount">17</span> đáp án
+                    </div>
+                    <div class="w-36 sm:w-44 h-2 bg-slate-200 rounded-full overflow-hidden mt-1">
+                        <div id="progressBar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Các nút chức năng tương tác -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                <button id="btnRevealAll" type="button"
+                    class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                    <span>Hiện tất cả</span>
+                </button>
+
+                <button id="btnHideAll" type="button"
+                    class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                    </svg>
+                    <span>Ẩn tất cả</span>
+                </button>
+
+                <!-- Điều chỉnh cỡ chữ -->
+                <div class="inline-flex items-center rounded-xl bg-sky-100/90 border border-sky-200 p-0.5">
+                    <button id="btnFontDown" type="button" title="Giảm cỡ chữ"
+                        class="px-2.5 py-1.5 rounded-lg hover:bg-white text-sky-900 font-extrabold text-sm sm:text-base transition">A-</button>
+                    <button id="btnFontReset" type="button" title="Cỡ chữ mặc định"
+                        class="px-2 py-1.5 text-sky-700 font-bold text-xs sm:text-sm">100%</button>
+                    <button id="btnFontUp" type="button" title="Tăng cỡ chữ"
+                        class="px-2.5 py-1.5 rounded-lg hover:bg-white text-sky-900 font-extrabold text-sm sm:text-base transition">A+</button>
+                </div>
+
+                <!-- Nút toàn màn hình -->
+                <button id="btnFullscreen" type="button" title="Chế độ toàn màn hình"
+                    class="px-3.5 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 active:scale-95 text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                    </svg>
+                    <span class="hidden md:inline">Toàn màn hình</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Khung chứa chính trải rộng toàn màn hình -->
+    <main class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-8 space-y-7">
+
+        <!-- Phần tiêu đề phiếu học tập với chữ 3D xanh đậm -->
+        <section class="relative overflow-hidden rounded-3xl bg-white/85 backdrop-blur-md border-2 border-sky-200/80 shadow-lg px-6 sm:px-10 py-7 sm:py-9 text-center">
+            <!-- Chi tiết trang trí pastel dịu nhẹ -->
+            <div class="pointer-events-none absolute -top-12 -left-12 w-44 h-44 rounded-full bg-sky-200/40 blur-2xl"></div>
+            <div class="pointer-events-none absolute -bottom-12 -right-12 w-48 h-48 rounded-full bg-emerald-200/40 blur-2xl"></div>
+
+            <div class="relative z-10 space-y-2.5">
+                <p class="title-3d-sub text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-wider">
+                    PHIẾU HỌC TẬP – BÀI 30
+                </p>
+                <h1 class="title-3d-main text-3xl sm:text-4xl md:text-5xl lg:text-[3.35rem] font-black uppercase leading-tight">
+                    TRAO ĐỔI NƯỚC VÀ CHẤT DINH DƯỠNG Ở THỰC VẬT
+                </h1>
+                <div class="pt-2">
+                    <span class="inline-block px-5 py-1.5 rounded-full bg-sky-100/90 border border-sky-300 text-sky-900 font-extrabold text-lg sm:text-xl shadow-sm">
+                        Môn: Khoa học tự nhiên 7
+                    </span>
+                </div>
+
+                <!-- Thông tin học sinh (có thể nhập trực tiếp) -->
+                <div class="mt-6 pt-5 border-t border-sky-200/80 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-10 text-lg sm:text-xl font-bold text-slate-700">
+                    <label class="flex items-center gap-2.5 w-full sm:w-auto justify-center">
+                        <span class="whitespace-nowrap">Họ và tên:</span>
+                        <input type="text" placeholder="..........................................................."
+                            class="w-full sm:w-80 bg-transparent border-b-2 border-dotted border-sky-400 focus:border-blue-700 focus:outline-none px-2 py-0.5 text-blue-900 font-bold placeholder:text-slate-400">
+                    </label>
+                    <label class="flex items-center gap-2.5 w-full sm:w-auto justify-center">
+                        <span class="whitespace-nowrap">Lớp:</span>
+                        <input type="text" placeholder="............."
+                            class="w-36 bg-transparent border-b-2 border-dotted border-sky-400 focus:border-blue-700 focus:outline-none px-2 py-0.5 text-blue-900 font-bold text-center placeholder:text-slate-400">
+                    </label>
+                </div>
+
+                <p class="no-print text-sm sm:text-base text-sky-700/90 font-medium pt-1">
+                    💡 Mẹo: Bấm trực tiếp vào từng ô trống màu xanh để mở hoặc ẩn đáp án.
+                </p>
+            </div>
+        </section>
+
+        <!-- Nội dung các phần của Phiếu học tập -->
+        <div class="scalable-content space-y-7">
+
+            <!-- MỤC I -->
+            <section class="section-card rounded-3xl bg-white/85 backdrop-blur-md border-2 border-sky-200/80 shadow-md p-6 sm:p-8 space-y-4">
+                <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-blue-900 flex items-center gap-3 pb-2 border-b-2 border-sky-100">
+                    <span class="inline-flex items-center justify-center px-3.5 py-1 rounded-xl bg-sky-100 text-blue-900 font-black">I</span>
+                    <span>Sự hấp thụ nước và chất khoáng từ môi trường ngoài vào rễ</span>
+                </h2>
+
+                <div class="space-y-4 text-slate-800">
+                    <p class="font-bold text-slate-900">Câu 1. Hoàn thành nội dung sau:</p>
+
+                    <div class="space-y-4 pl-1 sm:pl-4">
+                        <p class="leading-relaxed">
+                            – Bộ phận chủ yếu hấp thụ nước và chất khoáng của cây là:
+                            <button type="button" class="blank-inline interactive-blank"
+                                data-answer="rễ (các tế bào lông hút)"
+                                aria-expanded="false">
+                                <span class="blank-label">........................</span>
+                            </button>
+                        </p>
+
+                        <p class="leading-relaxed">
+                            – Nước và chất khoáng được hấp thụ từ đất vào
+                            <button type="button" class="blank-inline interactive-blank"
+                                data-answer="tế bào lông hút"
+                                aria-expanded="false">
+                                <span class="blank-label">....................</span>
+                            </button>, sau đó đi qua
+                            <button type="button" class="blank-inline interactive-blank"
+                                data-answer="vỏ rễ"
+                                aria-expanded="false">
+                                <span class="blank-label">....................</span>
+                            </button>
+                            và vào mạch gỗ của rễ.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MỤC II -->
+            <section class="section-card rounded-3xl bg-white/85 backdrop-blur-md border-2 border-emerald-200/80 shadow-md p-6 sm:p-8 space-y-4">
+                <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-blue-900 flex items-center gap-3 pb-2 border-b-2 border-emerald-100">
+                    <span class="inline-flex items-center justify-center px-3.5 py-1 rounded-xl bg-emerald-100 text-emerald-900 font-black">II</span>
+                    <span>Sự vận chuyển các chất trong cây</span>
+                </h2>
+
+                <p class="font-bold text-slate-900">Câu 2. Hoàn thành bảng sau:</p>
+
+                <div class="overflow-x-auto rounded-2xl border-2 border-emerald-200/90 shadow-sm">
+                    <table class="w-full border-collapse text-left">
+                        <thead>
+                            <tr class="bg-gradient-to-r from-sky-100 via-emerald-100 to-teal-100 text-blue-950 font-extrabold">
+                                <th class="p-4 border-b-2 border-r-2 border-emerald-200 w-1/4">Nội dung</th>
+                                <th class="p-4 border-b-2 border-r-2 border-emerald-200 w-[37.5%] text-center">Mạch gỗ</th>
+                                <th class="p-4 border-b-2 border-emerald-200 w-[37.5%] text-center">Mạch rây</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white/90">
+                            <tr>
+                                <td class="p-4 border-b-2 border-r-2 border-emerald-200 font-bold text-slate-800 bg-sky-50/50">
+                                    Chất vận chuyển
+                                </td>
+                                <td class="p-3 sm:p-4 border-b-2 border-r-2 border-emerald-200">
+                                    <button type="button" class="blank-block interactive-blank justify-center text-center"
+                                        data-answer="Nước và chất khoáng hòa tan"
+                                        aria-expanded="false">
+                                        <span class="blank-label">........................</span>
+                                    </button>
+                                </td>
+                                <td class="p-3 sm:p-4 border-b-2 border-emerald-200">
+                                    <button type="button" class="blank-block interactive-blank justify-center text-center"
+                                        data-answer="Chất hữu cơ (đường)"
+                                        aria-expanded="false">
+                                        <span class="blank-label">........................</span>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 border-r-2 border-emerald-200 font-bold text-slate-800 bg-sky-50/50">
+                                    Hướng vận chuyển
+                                </td>
+                                <td class="p-3 sm:p-4 border-r-2 border-emerald-200">
+                                    <button type="button" class="blank-block interactive-blank justify-center text-center"
+                                        data-answer="Từ rễ lên thân, lá (đi lên)"
+                                        aria-expanded="false">
+                                        <span class="blank-label">........................</span>
+                                    </button>
+                                </td>
+                                <td class="p-3 sm:p-4">
+                                    <button type="button" class="blank-block interactive-blank justify-center text-center"
+                                        data-answer="Từ lá đến các cơ quan (đi xuống)"
+                                        aria-expanded="false">
+                                        <span class="blank-label">........................</span>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- MỤC III -->
+            <section class="section-card rounded-3xl bg-white/85 backdrop-blur-md border-2 border-violet-200/80 shadow-md p-6 sm:p-8 space-y-6">
+                <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-blue-900 flex items-center gap-3 pb-2 border-b-2 border-violet-100">
+                    <span class="inline-flex items-center justify-center px-3.5 py-1 rounded-xl bg-violet-100 text-violet-900 font-black">III</span>
+                    <span>Quá trình thoát hơi nước ở lá</span>
+                </h2>
+
+                <!-- Câu 3 -->
+                <div class="space-y-4">
+                    <p class="font-bold text-slate-900">Câu 3. Điền từ hoặc cụm từ thích hợp:</p>
+                    <div class="space-y-4 pl-1 sm:pl-4">
+                        <p class="leading-relaxed">
+                            a) Thoát hơi nước ở lá chủ yếu diễn ra qua
+                            <button type="button" class="blank-inline interactive-blank"
+                                data-answer="khí khổng"
+                                aria-expanded="false">
+                                <span class="blank-label">...................................</span>
+                            </button>.
+                        </p>
+                        <p class="leading-relaxed">
+                            b) Khi tế bào khí khổng trương nước, khí khổng
+                            <button type="button" class="blank-inline interactive-blank"
+                                data-answer="mở rộng"
+                                aria-expanded="false">
+                                <span class="blank-label">....................</span>
+                            </button>; khi tế bào khí khổng mất nước, khí khổng
+                            <button type="button" class="blank-inline interactive-blank"
+                                data-answer="khép bớt lại (đóng)"
+                                aria-expanded="false">
+                                <span class="blank-label">....................</span>
+                            </button>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Câu 4 -->
+                <div class="space-y-3.5 pt-2 border-t border-violet-100">
+                    <p class="font-bold text-slate-900">Câu 4. Nêu 3 vai trò của quá trình thoát hơi nước ở lá.</p>
+                    <div class="space-y-3 pl-1 sm:pl-4">
+                        <div class="flex items-start sm:items-center gap-3">
+                            <span class="font-extrabold text-blue-900 pt-2 sm:pt-0">1.</span>
+                            <button type="button" class="blank-block interactive-blank"
+                                data-answer="Tạo lực kéo giúp vận chuyển nước và chất khoáng từ rễ lên lá."
+                                aria-expanded="false">
+                                <span class="blank-label">……………………………………………………………………………………</span>
+                            </button>
+                        </div>
+                        <div class="flex items-start sm:items-center gap-3">
+                            <span class="font-extrabold text-blue-900 pt-2 sm:pt-0">2.</span>
+                            <button type="button" class="blank-block interactive-blank"
+                                data-answer="Giúp khí CO₂ đi vào lá để quang hợp và giải phóng khí O₂."
+                                aria-expanded="false">
+                                <span class="blank-label">……………………………………………………………………………………</span>
+                            </button>
+                        </div>
+                        <div class="flex items-start sm:items-center gap-3">
+                            <span class="font-extrabold text-blue-900 pt-2 sm:pt-0">3.</span>
+                            <button type="button" class="blank-block interactive-blank"
+                                data-answer="Hạ nhiệt độ, làm mát và bảo vệ lá vào những ngày nắng nóng."
+                                aria-expanded="false">
+                                <span class="blank-label">……………………………………………………………………………………</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MỤC IV -->
+            <section class="section-card rounded-3xl bg-white/85 backdrop-blur-md border-2 border-amber-200/90 shadow-md p-6 sm:p-8 space-y-4">
+                <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-blue-900 flex items-center gap-3 pb-2 border-b-2 border-amber-100">
+                    <span class="inline-flex items-center justify-center px-3.5 py-1 rounded-xl bg-amber-100 text-amber-900 font-black">IV</span>
+                    <span>Một số yếu tố chủ yếu ảnh hưởng đến trao đổi nước và chất dinh dưỡng ở thực vật</span>
+                </h2>
+
+                <div class="space-y-3.5">
+                    <p class="font-bold text-slate-900">Câu 5. Kể tên các yếu tố chủ yếu ảnh hưởng đến quá trình trao đổi nước và chất dinh dưỡng ở thực vật.</p>
+                    <div class="pl-1 sm:pl-4">
+                        <button type="button" class="blank-block interactive-blank"
+                            data-answer="Đặc điểm của đất (độ ẩm, độ tơi xốp, hàm lượng O₂, chất dinh dưỡng), ánh sáng, nhiệt độ và độ ẩm không khí."
+                            aria-expanded="false">
+                            <span class="blank-label">…………………………………………………………………………………………………………</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MỤC V -->
+            <section class="section-card rounded-3xl bg-white/85 backdrop-blur-md border-2 border-rose-200/80 shadow-md p-6 sm:p-8 space-y-5">
+                <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-blue-900 flex items-center gap-3 pb-2 border-b-2 border-rose-100">
+                    <span class="inline-flex items-center justify-center px-3.5 py-1 rounded-xl bg-rose-100 text-rose-900 font-black">V</span>
+                    <span>Vận dụng hiểu biết về trao đổi chất và chuyển hóa năng lượng ở thực vật vào thực tiễn</span>
+                </h2>
+
+                <p class="font-bold text-slate-900">Câu 6. Trả lời ngắn gọn:</p>
+
+                <div class="space-y-5 pl-1 sm:pl-4">
+                    <!-- Câu 6a -->
+                    <div class="space-y-2.5">
+                        <p class="font-semibold text-slate-800">
+                            a) Vì sao khi chuyển cây đi trồng ở nơi khác, người ta thường cắt bớt một phần cành, lá?
+                        </p>
+                        <button type="button" class="blank-block interactive-blank"
+                            data-answer="Để giảm thoát hơi nước, tránh cây bị mất nước khi rễ bị đứt và chưa hút đủ nước."
+                            aria-expanded="false">
+                            <span class="blank-label">…………………………………………………………………………………………………………</span>
+                        </button>
+                    </div>
+
+                    <!-- Câu 6b -->
+                    <div class="space-y-2.5">
+                        <p class="font-semibold text-slate-800">
+                            b) Vì sao những ngày nắng nóng cần tưới nhiều nước hơn cho cây?
+                        </p>
+                        <button type="button" class="blank-block interactive-blank"
+                            data-answer="Vì trời nắng nóng cây thoát hơi nước mạnh, cần tưới nhiều để bù lại lượng nước đã mất."
+                            aria-expanded="false">
+                            <span class="blank-label">…………………………………………………………………………………………………………</span>
+                        </button>
+                    </div>
+
+                    <!-- Câu 6c -->
+                    <div class="space-y-2.5">
+                        <p class="font-semibold text-slate-800">
+                            c) Vì sao cần làm đất tơi xốp trước khi trồng cây?
+                        </p>
+                        <button type="button" class="blank-block interactive-blank"
+                            data-answer="Giúp đất thoáng khí (nhiều O₂), giữ ẩm tốt để rễ dễ phát triển và hút nước, chất khoáng."
+                            aria-expanded="false">
+                            <span class="blank-label">…………………………………………………………………………………………………………</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Chân trang gọn nhẹ -->
+        <footer class="no-print text-center text-slate-500 text-sm sm:text-base py-4">
+            Phiếu học tập tương tác • Khoa học tự nhiên 7 – Bài 30
+        </footer>
+    </main>
+
+    <!-- Hộp thông báo nhẹ (thay thế hoàn toàn cho alert) -->
+    <div id="toastBox"
+        class="no-print fixed bottom-5 right-5 z-50 px-5 py-3 rounded-2xl bg-blue-900 text-white font-semibold shadow-xl opacity-0 pointer-events-none translate-y-3 transition-all duration-300">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const blanks = Array.from(document.querySelectorAll('.interactive-blank'));
+            const revealedCountEl = document.getElementById('revealedCount');
+            const totalCountEl = document.getElementById('totalCount');
+            const progressBarEl = document.getElementById('progressBar');
+            const btnRevealAll = document.getElementById('btnRevealAll');
+            const btnHideAll = document.getElementById('btnHideAll');
+            const btnFontDown = document.getElementById('btnFontDown');
+            const btnFontUp = document.getElementById('btnFontUp');
+            const btnFontReset = document.getElementById('btnFontReset');
+            const btnFullscreen = document.getElementById('btnFullscreen');
+            const toastBox = document.getElementById('toastBox');
+
+            // Lưu lại nhãn chỗ trống ban đầu của từng nút để khi ẩn khôi phục đúng dấu chấm
+            blanks.forEach((btn) => {
+                const labelEl = btn.querySelector('.blank-label');
+                btn.dataset.placeholder = labelEl ? labelEl.textContent : '............';
+            });
+
+            totalCountEl.textContent = blanks.length;
+
+            // Hiển thị thông báo ngắn không làm gián đoạn trình chiếu
+            let toastTimer = null;
+            function showToast(message) {
+                toastBox.textContent = message;
+                toastBox.classList.remove('opacity-0', 'translate-y-3');
+                toastBox.classList.add('opacity-100', 'translate-y-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastBox.classList.add('opacity-0', 'translate-y-3');
+                    toastBox.classList.remove('opacity-100', 'translate-y-0');
+                }, 2200);
+            }
+
+            // Cập nhật trạng thái tiến độ đã mở
+            function updateProgress() {
+                const count = blanks.filter((b) => b.classList.contains('revealed')).length;
+                revealedCountEl.textContent = count;
+                const percent = blanks.length > 0 ? Math.round((count / blanks.length) * 100) : 0;
+                progressBarEl.style.width = percent + '%';
+            }
+
+            // Hàm bật/tắt đáp án của một chỗ trống
+            function setBlankState(btn, shouldReveal) {
+                const labelEl = btn.querySelector('.blank-label');
+                if (!labelEl) return;
+
+                if (shouldReveal) {
+                    btn.classList.add('revealed');
+                    btn.setAttribute('aria-expanded', 'true');
+                    labelEl.textContent = btn.dataset.answer || '';
+                } else {
+                    btn.classList.remove('revealed');
+                    btn.setAttribute('aria-expanded', 'false');
+                    labelEl.textContent = btn.dataset.placeholder || '............';
+                }
+            }
+
+            // Gắn sự kiện click/chạm cho từng chỗ trống
+            blanks.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const isRevealed = btn.classList.contains('revealed');
+                    setBlankState(btn, !isRevealed);
+                    updateProgress();
+                });
+            });
+
+            // Hiện tất cả đáp án
+            btnRevealAll.addEventListener('click', () => {
+                blanks.forEach((btn) => setBlankState(btn, true));
+                updateProgress();
+                showToast('Đã hiện toàn bộ 17 đáp án!');
+            });
+
+            // Ẩn tất cả đáp án
+            btnHideAll.addEventListener('click', () => {
+                blanks.forEach((btn) => setBlankState(btn, false));
+                updateProgress();
+                showToast('Đã ẩn toàn bộ đáp án!');
+            });
+
+            // Điều chỉnh cỡ chữ linh hoạt cho lớp học
+            let currentScale = 1.0;
+            function applyFontScale() {
+                document.documentElement.style.setProperty('--content-scale', currentScale.toFixed(2));
+                btnFontReset.textContent = Math.round(currentScale * 100) + '%';
+            }
+
+            btnFontUp.addEventListener('click', () => {
+                if (currentScale < 1.5) {
+                    currentScale = Math.min(1.5, currentScale + 0.1);
+                    applyFontScale();
+                }
+            });
+
+            btnFontDown.addEventListener('click', () => {
+                if (currentScale > 0.8) {
+                    currentScale = Math.max(0.8, currentScale - 0.1);
+                    applyFontScale();
+                }
+            });
+
+            btnFontReset.addEventListener('click', () => {
+                currentScale = 1.0;
+                applyFontScale();
+            });
+
+            // Chế độ toàn màn hình (Fullscreen API kèm xử lý lỗi an toàn)
+            btnFullscreen.addEventListener('click', async () => {
+                try {
+                    if (!document.fullscreenElement) {
+                        await document.documentElement.requestFullscreen();
+                        showToast('Đã bật chế độ toàn màn hình');
+                    } else {
+                        await document.exitFullscreen();
+                        showToast('Đã thoát chế độ toàn màn hình');
+                    }
+                } catch (err) {
+                    showToast('Trình duyệt hiện tại không cho phép bật toàn màn hình tự động.');
+                }
+            });
+
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
